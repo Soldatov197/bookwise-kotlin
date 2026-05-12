@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BookWise Preview</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial;background:#f7f5ff;color:#251858}.phone{max-width:430px;margin:24px auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:34px;font-weight:900}.sub{color:#746a9b}.hero{margin:22px 0;padding:24px;border-radius:30px;color:white;background:linear-gradient(135deg,#6d4aff,#b86bff);box-shadow:0 20px 50px #6d4aff33}.hero small{opacity:.75}.hero h2{margin:10px 0 16px;font-size:24px}.pills{display:flex;gap:10px;flex-wrap:wrap}.pill{padding:8px 12px;border-radius:99px;background:#ffffff2e}.section{font-weight:900;font-size:21px;margin:22px 0 12px}.card{background:white;border-radius:24px;padding:18px;box-shadow:0 12px 30px #37246f10}.book-title{font-size:22px;font-weight:850}.muted{color:#746a9b}.progress{height:10px;background:#e7e0ff;border-radius:99px;overflow:hidden;margin:14px 0}.bar{height:100%;width:62%;background:#6d4aff}.chips{display:flex;gap:12px;overflow:auto;padding-bottom:4px}.chip{min-width:178px;cursor:pointer}.chip.active{background:#251858;color:white}.chip b{display:block;margin:8px 0}.genre{color:#6d4aff;font-weight:800;font-size:13px}.active .genre{color:#ffd166}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:14px}.stat strong{display:block;font-size:18px;margin-top:6px}.purple{color:#6d4aff;font-weight:800}.row{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:10px;cursor:pointer}.row:last-child{margin-bottom:0}@media(max-width:460px){.phone{margin:0;padding:18px}.stats{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <div class="top"><div><div class="logo">BookWise</div><div class="sub">выбор книг и личная аналитика</div></div><div style="font-size:28px">☰</div></div>
+    <section class="hero"><small>Личный кабинет</small><h2>Анна, сегодня идеально зайдёт фантастика или психология</h2><div class="pills"><span class="pill">Любит: классика</span><span class="pill">Цель: 20 мин/день</span></div></section>
+    <div class="section">Последнее открывала</div>
+    <section class="card" id="last"></section>
+    <div class="section">Подборка под вкус</div><div class="chips" id="chips"></div>
+    <div class="section">Аналитика чтения</div><div class="stats"><div class="card stat"><span class="muted">Любимый жанр</span><strong>Классика</strong><span class="purple">38%</span></div><div class="card stat"><span class="muted">Серия</span><strong>9 дней</strong><span class="purple">+3</span></div><div class="card stat"><span class="muted">Темп</span><strong>42 мин</strong><span class="purple">день</span></div></div>
+    <div class="section">Все рекомендации</div><section class="card" id="rows"></section>
+  </main>
+  <script>
+    const books=[['Атлант расправил плечи','Айн Рэнд','Бизнес',62,'сильная героиня',420,4.8],['1984','Джордж Оруэлл','Антиутопия',45,'мрачная классика',260,4.7],['Мастер и Маргарита','М. Булгаков','Классика',82,'мистика',510,4.9],['Sapiens','Юваль Ной Харари','Нон-фикшн',25,'история людей',190,4.6],['К себе нежно','Ольга Примаченко','Психология',70,'спокойствие',230,4.5],['Дюна','Фрэнк Герберт','Фантастика',12,'большой мир',120,4.8]];let current=0;
+    function render(){const b=books[current];last.innerHTML=`<div class="book-title">${b[0]}</div><div class="muted">${b[1]} • ${b[2]} • ${b[4]}</div><div class="progress"><div class="bar" style="width:${b[3]}%"></div></div><div class="muted">Прочитано ${b[3]}% • ${b[5]} минут в книге • рейтинг ${b[6]}</div>`;chips.innerHTML=books.map((x,i)=>`<div class="card chip ${i===current?'active':''}" onclick="current=${i};render()"><span class="genre">${x[2]}</span><b>${x[0]}</b><span class="muted">★ ${x[6]}</span></div>`).join('');rows.innerHTML=books.map((x,i)=>`<div class="row" onclick="current=${i};render()"><div><b>${x[0]}</b><div class="muted">${x[1]} • ${x[2]}</div></div><b class="purple">${x[3]}%</b></div>`).join('')}
+    render();
+  </script>
+</body>
+</html>
