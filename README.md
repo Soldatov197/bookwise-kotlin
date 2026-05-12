@@ -14,7 +14,7 @@ MVP Android-приложения на Kotlin + Jetpack Compose.
 ## Структура
 
 - `app/src/main/java/com/soldatov/bookwise/MainActivity.kt` — основное Kotlin-приложение;
-- `preview/index.html` — браузерный макет для просмотра без Android Studio.
+- `preview/index.html` и `docs/index.html` — браузерный макет для просмотра без Android Studio/GitHub Pages.
 
 ## Как запустить Android
 
@@ -22,4 +22,4 @@ MVP Android-приложения на Kotlin + Jetpack Compose.
 
 ## Preview
 
-После публикации на GitHub Pages preview доступен по ссылке из описания репозитория.
+GitHub Pages публикует `docs/index.html` как страницу предпросмотра.
